@@ -1,18 +1,68 @@
-<!DOCTYPE html><html><head><meta charset="utf-8" /><meta name="qrichtext" content="1" />
-<style type="text/css">body{font-family:"Microsoft YaHei","Consolas";font-size:13px;color:#dddddd;background:#242424;}h1{color:#f0f0f0;font-size:20px;}h2{color:#66b7e8;margin-top:18px;margin-bottom:8px;}p{margin:5px 0;line-height:1.55;}li{margin:5px 0;}.tip{color:#e7c26d;}</style></head><body>
-<p><img src="images/img_1781496158151.png" /></p>
-<h1>P4 连接器</h1>
-<h2>工具具体功能</h2><ul>
-<li>在 Maya 工具环境中连接 Perforce 工作区。</li>
-<li>辅助检查文件状态并执行常用提交、获取或打开操作。</li>
-<li>减少在 Maya 与独立 P4 客户端之间切换。</li>
-</ul><h2>工具使用教程</h2><ol>
-<li>确认本机已配置可用的 Perforce 服务、用户和工作区。</li>
-<li>打开工具并检查连接信息。</li>
-<li>选择当前场景或需要处理的项目文件。</li>
-<li>执行获取最新、签出或提交等目标操作。</li>
-<li>在 P4 中确认文件状态和变更列表。</li>
-</ol><h2>注意事项</h2><ul>
-<li class="tip">提交前必须确认工作区映射和目标分支。</li>
-<li class="tip">网络、权限或凭据问题需要先在 P4 客户端中解决。</li>
-</ul></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P4连接器 · 文件工作台使用指南</title>
+  <link rel="stylesheet" href="/stellar-source/sketch.css?v=135-p4">
+</head>
+<body class="standalone-guide">
+  <a href="/#tools">返回工具库</a>
+  <h1>P4连接器</h1>
+  <p>作者　祥子</p>
+  <article data-tool-guide="P4连接器">
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>01</span>文件工作台　MayaTimeMachine</h3>
+      <p>在 Maya 中浏览本地文件、打开场景、导入资产。连接 Perforce（P4）后，可以查看文件版本和签出人，同步、修改并提交工作区文件。</p>
+      <a class="guide-screenshot" href="/stellar-source/assets/tool-previews/preview-27.png?v=135-p4" target="_blank" rel="noopener">
+        <img src="/stellar-source/assets/tool-previews/preview-27.png?v=135-p4" width="980" height="620" alt="MayaTimeMachine 文件工作台，顶部为 P4 操作栏，列表显示签出人和 P4 目标，右下角可发布当前场景">
+        查看原图 ↗
+      </a>
+      <table class="guide-workflows" aria-label="不同文件位置的 P4 操作流程">
+        <thead><tr><th scope="col">文件在哪里？</th><th scope="col">该用哪组操作？</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">工作区内，已有版本</th><td>获取最新 → 签出 → 编辑并保存 → 提交</td></tr>
+          <tr><th scope="row">工作区内，新文件</th><td>选中未跟踪的文件 → 添加 → 提交</td></tr>
+          <tr><th scope="row">本地另有制作副本</th><td>保存 → 发布到工作区目标 → 核对目标 → 提交</td></tr>
+        </tbody>
+      </table>
+      <p class="actual-guide-notes"><strong>发布后还要提交。</strong>右下角的「发布」把本地文件复制到工作区，进入待提交状态。点顶部「提交」并成功完成后，团队才能获取新版本。</p>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>02</span>首次连接 P4</h3>
+      <p><strong>01　定位目录</strong>　从「其他 → P4连接器」打开工作台。按 <kbd>Ctrl+L</kbd> 输入项目目录，按 Enter 跳转，也可以点路径栏右侧的文件夹按钮。</p>
+      <p><strong>02　填写连接</strong>　点右上角「P4 连接」，按 P4V 中的设置填写服务器地址、用户名和工作区。<strong>工作区填名称</strong>，例如 anim_ws。参数留空时沿用当前目录的 Perforce 设置。</p>
+      <p><strong>03　确认连接</strong>　命令行客户端会自动查找 <strong>p4.exe</strong>。找不到时点「浏览…」指定文件。点「确认连接」，看到「P4 已连接」后，点「刷新」核对文件状态。</p>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>03</span>实操一　修改工作区里的镜头</h3>
+      <p><strong>01　检查版本</strong>　选中镜头文件 shot010.ma，查看「P4 状态」和「签出人」。显示「需更新」时先点「获取最新」。若显示「他人已签出」，先与对方确认分工。</p>
+      <p><strong>02　签出并编辑</strong>　文件已是最新时点「签出」，确认显示「已签出（我）」，再点「打开」。修改动画后，在 Maya 中保存场景。</p>
+      <p><strong>03　提交</strong>　回到工作台，刷新并选中刚保存的文件，点「提交」。核对路径，填写提交说明，例如“调整镜头 010 落地动作，修复脚部滑动”。完成后刷新，检查结果。</p>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>04</span>实操二　把本地场景发布到工作区</h3>
+      <p><strong>01　指定目标</strong>　先保存本地场景，例如 shot010_v03.ma。在列表选中它，点「更多操作 → 指定 P4 目标…」，选择工作区中的 shot010.ma。同名文件也可用「自动识别 P4 目标」，有多个结果时核对完整路径。</p>
+      <p><strong>02　选发布来源</strong>　选中一个或多个本地文件时，点右下角<strong>「发布选中项」</strong>。只想发布 Maya 中打开的场景，可点右侧小箭头选<strong>「发布当前场景…」</strong>。未选文件时，主按钮默认发布当前场景。</p>
+      <p><strong>03　确认发布</strong>　目标必须位于工作区映射范围内，目标文件夹须已存在，源文件和目标不能是同一文件。若仍有未保存的场景修改，发布当前场景时请按提示先保存。覆盖已有文件前，工具会备份目标原件。</p>
+      <p><strong>04　检查后提交</strong>　进入目标目录，确认文件内容和状态。选中目标文件，点顶部「提交」并填写说明。批量发布会逐个处理，可能直接使用记住或自动识别的目标，发布前请逐项核对。</p>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>05</span>浏览、导入与另存</h3>
+      <p><strong>常用目录与最近目录</strong>　点「常用目录」旁的 ＋ 收藏当前目录，右键可调整顺序或移除。右键「最近目录」可移除单条记录或清空记录，不会删除磁盘文件。</p>
+      <p><strong>搜索与筛选</strong>　按 <kbd>Ctrl+F</kbd> 搜索当前目录的文件或文件夹名称，用「文件类型」筛选扩展名。「刷新」重新读取目录和状态，「获取最新」才会同步文件内容。</p>
+      <p><strong>打开与导入</strong>　双击 .ma、.mb 会打开场景，双击 .fbx、.anim 会导入。要把资产放进当前场景，选中单个文件，点「更多操作 → 导入文件…」。</p>
+      <p class="actual-guide-notes"><strong>脚本会执行。</strong>双击 .py 或 .mel，或选择「更多操作 → 运行脚本」，会在 Maya 中执行脚本。只运行来源可信的文件。</p>
+      <p><strong>另存指定版本</strong>　点「更多操作 → 从 P4 另存文件…」，输入单个仓库文件路径或工作区文件的完整本地路径。要对照第 3 版，可输入 <code>//depot/anim/shot010.ma#3</code> 并另存为新文件。将末尾的 #3 改为 #head 可获取最新版。</p>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>06</span>批量操作与常见问题</h3>
+      <p class="actual-guide-notes"><strong>先看执行清单。</strong>按 Ctrl 多选或按 Shift 连选。对文件夹使用顶部工具栏时，会递归检查子目录，<strong>包括被搜索和类型筛选隐藏的适用文件</strong>。确认「执行清单」和「跳过」项目后再操作。同一次提交须使用相同的服务器、用户和工作区。</p>
+      <p><strong>删除与撤销更改</strong>　「删除」会从工作区移除文件并标记为待删除，提交后仓库记录才会更新。「撤销更改」会撤销待提交操作，可能丢失本地修改。需要保留的内容请先另存。</p>
+      <p><strong>按钮变灰</strong>　等底部任务结束后，选中具体文件并刷新。右键「查看 P4 状态详情」可核对版本、签出人和变更列表。显示「未映射」时，检查工作区名称及文件路径是否在映射范围内。</p>
+      <p><strong>目标关联有误</strong>　先看「P4 目标」列。已关联的文件会对目标执行 P4 操作。右键本地文件，点「清除 P4 目标关联」，再重新指定目标。</p>
+      <p><strong>连接失败或任务中断</strong>　核对 p4.exe、服务器地址、端口和工作区。需要登录时，用同一账号在 P4V 登录后重试。取消批量任务后，先查看已完成项目和待提交变更，再决定是否重试。</p>
+    </section>
+  </article>
+</body>
+</html>

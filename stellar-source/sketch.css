@@ -119,6 +119,17 @@ html{scroll-padding-top:calc(var(--site-header-height) + 20px)}
 .guide-intro{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:32px;border-top:1px dashed var(--line)}
 .guide-preview{justify-self:center;display:grid;justify-items:center;gap:8px;font-size:.8rem;text-underline-offset:3px;cursor:zoom-in}
 .guide-preview img{display:block;max-width:150px;width:auto;height:230px;box-shadow:3px 4px 0 var(--line)}
+.standalone-guide{max-width:900px;margin:auto;padding:clamp(20px,5vw,46px)}
+.standalone-guide h1{font:2.2rem var(--pencil);margin:28px 0 0}
+.standalone-guide>p{color:var(--muted);font-size:.9rem}
+.guide-screenshot{display:grid;gap:10px;margin:22px auto;max-width:680px;text-align:center;text-underline-offset:3px;font-size:.85rem;cursor:zoom-in}
+.guide-screenshot img{display:block;width:100%;height:auto;box-shadow:3px 4px 0 var(--line)}
+.guide-workflows{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.7;text-align:left}
+.guide-workflows :is(th,td){padding:12px 14px;border:1px solid var(--line)}
+.guide-workflows thead{background:var(--soft)}
+.guide-workflows tbody th{width:32%;font-weight:500}
+.guide-workflows td{color:var(--muted)}
+[data-tool-guide] code{font-family:var(--mono);overflow-wrap:anywhere;color:var(--ink)}
 .weight-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:22px;font:600 .9rem var(--mono);text-align:center}
 .weight-scale span::before{content:"";display:block;height:30px;margin-bottom:7px;background:#000;border:1px solid #0002}
 .weight-scale span:nth-child(2)::before{background:#404040}
@@ -128,6 +139,10 @@ html{scroll-padding-top:calc(var(--site-header-height) + 20px)}
 .weight-scale small{display:block;font:normal .75rem var(--body);color:var(--muted);margin-top:3px}
 @media(max-width:700px){
   #toolOverlay .tool-panel>header{padding-right:0}
+  .actual-detail-tags{flex-wrap:wrap}
+  .guide-workflows{font-size:.88rem}
+  .guide-workflows :is(th,td){padding:9px 7px}
+  .guide-workflows tbody th{width:36%}
   .guide-intro{grid-template-columns:minmax(0,1fr);gap:20px}
   .guide-preview{display:flex;align-items:center;gap:14px;padding:6px 14px;border:1px solid var(--line);background:var(--sheet)}
   .guide-preview img{height:68px;box-shadow:none}

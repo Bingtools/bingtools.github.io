@@ -233,7 +233,7 @@
     ['强制显示', 'preview-24.png', 1, 1],
     ['Bingo_物理解算', 'preview-25.png', 1, 1],
     ['Bingo_自动布光', 'preview-26.png', 1, 1],
-    ['P4连接器', 'preview-27.png', 1, 1],
+    ['P4连接器', 'preview-27.png?v=135-p4', 1, 1],
     ['文件预览', 'preview-28.png', 1, 1],
     ['杀毒', 'preview-29.png', 1, 1]
   ].map(([name, file, shot, total]) => ({ tool: toolByName.get(name), preview: galleryPreviewRoot + file, shot, total })).filter((item) => item.tool);

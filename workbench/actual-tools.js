@@ -88,7 +88,12 @@
     { name: '批量导FBX', category: 'Others', desc: '批量导出骨骼或场景资源为 FBX 文件。', tags: ['FBX', '批量导出'], file: '批量导FBX.py' },
     { name: '杀毒', category: 'Others', desc: '检查并清理 Maya 场景中的常见恶意脚本与异常节点。', tags: ['安全', '场景清理'], file: '杀毒.py' },
     { name: '文件预览', category: 'Others', desc: '快速预览 Maya 文件与相关资源内容，减少反复打开场景。', tags: ['文件浏览', 'Preview'], file: '文件预览.py' },
-    { name: 'P4连接器', category: 'Others', desc: '连接 Perforce 工作流，辅助提交与管理制作文件。', tags: ['Perforce', 'P4'], file: 'P4连接器.py' },
+    {
+      name: 'P4连接器', category: 'Others', file: 'P4连接器.py', docVersion: '135-p4',
+      desc: '在 Maya 文件工作台浏览场景、导入资产。连接 Perforce 后可查看版本和签出人，将本地场景发布到工作区并提交。',
+      tags: ['MayaTimeMachine', 'Perforce', '签出'],
+      notes: ['发布只会把文件复制到工作区。核对目标并完成提交后，团队才能获取新版本。', '文件夹操作会递归检查子目录，包括筛选隐藏的适用文件。执行前请核对清单。'],
+    },
   ];
 
   const usageGuides = {
@@ -146,7 +151,11 @@
     '批量导FBX': ['添加需要导出的场景文件、骨骼或对象。', '设置输出目录、命名方式和 FBX 选项。', '执行批量导出并检查日志与生成文件。'],
     '杀毒': ['打开工具扫描当前场景与常见脚本位置。', '先查看检测结果，确认异常脚本或节点。', '执行清理后另存场景，并重新打开检查。'],
     '文件预览': ['选择 Maya 文件所在目录或具体文件。', '在预览面板查看缩略图、场景信息或动画内容。', '确认文件后再打开、导入或加入后续流程。'],
-    'P4连接器': ['先配置 P4PORT、P4USER 和 Workspace。', '选择本地文件并确认对应的 P4 目标路径。', '按需要执行同步、签出、添加或提交，并查看状态结果。'],
+    'P4连接器': [
+      '从「其他 → P4连接器」打开文件工作台，按 Ctrl+L 定位项目目录。点「P4 连接」，按 P4V 的设置填写服务器地址、用户名和工作区名称，确认连接后刷新。',
+      '修改已有文件时，先获取最新版本，签出后再编辑、保存并提交。工作区内的新文件需先「添加」再提交。',
+      '发布本地副本时，先保存场景并指定 P4 目标，选择「发布选中项」或「发布当前场景…」。核对工作区中的目标文件后，点顶部「提交」。',
+    ],
   };
 
   const filterBar = document.getElementById('filterBar');
@@ -203,7 +212,8 @@
     const hasOverride = Object.prototype.hasOwnProperty.call(docFolderByTool, tool.name);
     const folder = hasOverride ? docFolderByTool[tool.name] : tool.name;
     if (!folder) return null;
-    return `${DOC_ROOT}${encodeURIComponent(tool.category)}/${encodeURIComponent(folder)}/content.html`;
+    const query = tool.docVersion ? '?v=' + encodeURIComponent(tool.docVersion) : '';
+    return `${DOC_ROOT}${encodeURIComponent(tool.category)}/${encodeURIComponent(folder)}/content.html${query}`;
   }
 
   function readDocSections(documentNode, matchesHeading) {
