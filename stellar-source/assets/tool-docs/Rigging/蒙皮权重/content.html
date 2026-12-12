@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蒙皮权重 · Bingo ToolBox</title>
+</head>
+<body>
+  <h1>蒙皮权重</h1>
+  <article data-tool-guide="蒙皮权重">
+    <section class="actual-guide-section guide-intro">
+      <div>
+        <h3 class="actual-guide-label"><span>01</span>看懂骨骼对模型的影响</h3>
+        <p>权重决定顶点跟随骨骼的程度。用<strong>「选择」</strong>精确赋权，用<strong>「绘制」</strong>柔化关节过渡。</p>
+        <p>勾选<strong>「显示骨骼权重」</strong>，点选骨骼，在 Viewport 2.0 中查看灰度。越亮，影响越大。</p>
+        <div class="weight-scale" role="group" aria-label="从黑到白的骨骼权重对照">
+          <span>0<small>无影响</small></span>
+          <span>0.25</span>
+          <span>0.5</span>
+          <span>0.75</span>
+          <span>1<small>完全跟随</small></span>
+        </div>
+      </div>
+      <a class="guide-preview" href="/stellar-source/assets/tool-previews/preview-31.png" target="_blank" rel="noopener">
+        <img src="/stellar-source/assets/tool-previews/preview-31.png" width="416" height="695" alt="蒙皮权重的模型、影响物和笔刷参数面板">
+        查看原图 ↗
+      </a>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>02</span>实操　让袖口跟随手腕</h3>
+      <ol>
+        <li><strong>载入模型</strong>　选中已蒙皮的手臂和衣袖，打开「绑定 → 蒙皮权重」。若面板已打开，点「载入所选模型」。在「当前编辑」里选衣袖。</li>
+        <li><strong>找到骨骼</strong>　搜索手腕骨骼。也可切到「选择」→「点」，只选袖口的一个顶点，点「按点查找」。列表按该点的权重从高到低排列，点「全部骨骼」可返回完整列表。</li>
+        <li><strong>给袖口赋权</strong>　点选手腕骨骼，切到「选择」模式，选「点」或「面」，框选袖口一圈。在「指定权重」中输入 <strong>0.75</strong>，点<strong>「应用到所选」</strong>。此例中，每个选中顶点的手腕权重为 75%。</li>
+        <li><strong>柔化边缘</strong>　切到「绘制」→「平滑」，不透明度可先设为 <strong>0.2</strong>，点「开始绘制」。按住 <kbd>B</kbd> 拖动调整半径，松开 B，沿袖口边缘轻刷几笔，再点「结束绘制」。</li>
+        <li><strong>检查变形</strong>　取消勾选「显示骨骼权重」，转动手腕控制器，看看袖口是否跟手、边缘是否塌陷。需要撤销时，在 Maya 视口按 <kbd>Ctrl+Z</kbd>。</li>
+      </ol>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>03</span>四种笔刷怎么选</h3>
+      <ul>
+        <li><strong>替换</strong>　把刷过的区域调向目标权重。想减弱手腕对前臂的影响，可把权重值设为 0，降低不透明度后轻刷。</li>
+        <li><strong>添加</strong>　在现有权重上增加影响。适合补强跟不上骨骼的局部。</li>
+        <li><strong>缩放</strong>　按比例调整现有权重。适合保留原来的渐变，同时减弱整片区域的影响。</li>
+        <li><strong>平滑</strong>　缓和相邻顶点的权重差，适合处理折痕。此时「权重值」和「快速赋值」会变灰。</li>
+      </ul>
+      <p><strong>半径</strong>控制笔刷大小，<strong>不透明度</strong>控制每笔强度。「快速赋值」只设置笔刷数值，点击后还要在视口绘制。</p>
+      <p class="actual-guide-notes"><strong>注意「整模填充…」的范围</strong><br>开始绘制后，「整模填充…」会把当前笔刷操作用于整个当前模型。之前选过的点或面不会限制绘制范围。只想改选区时，请用「应用到所选」。</p>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>04</span>查看、切换与锁定</h3>
+      <ul>
+        <li><strong>多模型对照</strong>　手臂和衣袖若共用手腕骨骼，两者会同时显示它的权重。绘制和选区赋权只修改「当前编辑」里的模型。</li>
+        <li><strong>比较权重</strong>　选多个点或面时，数值不同会显示范围和平均值。选面会包含它的全部顶点，共用顶点只计算一次。点「上一根」可在最近两根骨骼间切换，比较同一选区的权重。</li>
+        <li><strong>精确赋权</strong>　输入数值或拖动滑块后，点「应用到所选」才会写入。回到 Maya 视口按一次 <kbd>Ctrl+Z</kbd>，可撤销这次赋权。</li>
+        <li><strong>权重锁</strong>　点击骨骼右侧的「未锁定」或「已锁定」切换状态。锁住当前骨骼会停止绘制。其他模型若共用这根骨骼的锁定属性，也会受到影响。</li>
+      </ul>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>05</span>遇到问题时</h3>
+      <p><strong>模型载入失败</strong>　请选择已蒙皮的多边形网格，每个网格应对应一个蒙皮簇（skinCluster）。重新绑定后需再次载入。</p>
+      <p><strong>找不到目标骨骼</strong>　清空搜索框，退出「按点查找」，确认当前模型已绑定这根骨骼。也可在大纲视图中直接选中骨骼。</p>
+      <p><strong>无法赋权</strong>　只选当前模型的点或面，不能选边或跨模型选择。确认目标骨骼已解锁，指定值在 0 到 1 之间。若仍有提示，检查其他骨骼的锁定权重和蒙皮簇的最大影响数。</p>
+    </section>
+  </article>
+</body>
+</html>

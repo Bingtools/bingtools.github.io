@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分段约束切换工具 · Bingo ToolBox</title>
+</head>
+<body>
+  <h1>分段约束切换工具</h1>
+  <article data-tool-guide="分段约束切换工具">
+    <section class="actual-guide-section guide-intro">
+      <div>
+        <h3 class="actual-guide-label"><span>01</span>让物体在指定帧切换跟随目标</h3>
+        <p>比如，角色从桌上拿起杯子，又把它放回桌面。把杯子设为物体 A，就能让它在拿起时跟随手，放下后再跟随桌面。</p>
+        <p>需要让 A 按自身的动画运动时，插入<strong>「自由段」</strong>。再次点击动画栏里的工具卡片，可以继续编辑当前窗口中的分段。</p>
+      </div>
+      <a class="guide-preview" href="/stellar-source/assets/tool-previews/preview-30.png" target="_blank" rel="noopener">
+        <img src="/stellar-source/assets/tool-previews/preview-30.png" width="340" height="680" alt="分段约束切换工具的约束设置、分段列表和执行面板">
+        查看原图 ↗
+      </a>
+    </section>
+    <section class="actual-guide-section">
+      <h3 class="actual-guide-label"><span>02</span>设置并检查分段</h3>
+      <ol>
+        <li><strong>设置物体 A</strong>　选中被驱动的物体，点「设为 A」，选择父子、点或方向约束。</li>
+        <li><strong>划分帧段</strong>　点「＋ 添加目标」，为每段指定目标物体，填写起始帧和结束帧。需要时点「＋ 自由段」。各段的帧范围不能重叠。</li>
+        <li><strong>检查切换</strong>　点「应用约束」，拖动时间轴，观察每个分段交界处的动作。</li>
+        <li><strong>移除或撤销</strong>　点行末的「×」可移除该段，并同步更新已应用的约束。点「撤销约束」可解除当前窗口为物体 A 创建的分段约束。</li>
+      </ol>
+    </section>
+    <section class="actual-guide-section actual-guide-notes">
+      <h3 class="actual-guide-label"><span>03</span>烘焙前先检查物体 A 的全部约束</h3>
+      <p>「烘焙」会把所选帧范围内的位置和旋转写入 A 的关键帧，同时<strong>删除 A 节点下的全部约束，包括其他工具创建的约束</strong>。如果还需要这些约束，请先保存场景副本。</p>
+    </section>
+  </article>
+</body>
+</html>

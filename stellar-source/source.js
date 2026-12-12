@@ -198,13 +198,15 @@
   const updateTypeLabels = { feature: '功能更新', improvement: '体验优化', fix: '问题修复', docs: '文档更新', planned: '后续计划' };
   const stage = document.getElementById('stackStage');
   const iconRoot = '/stellar-source/assets/tool-icons/';
-  const toolIconAliases = {};
+  const { iconUrl, renderDetail } = source;
   const thirdPartyToolNames = new Set(['Animation Helper', 'studiolibrary', 'ADV', 'Animo v6.2.0']);
   const toolAuthorOverrides = { 'P4连接器': '祥子' };
   const fallbackToolIcon = iconRoot + encodeURIComponent('选择工具') + '.png';
   const galleryPreviewRoot = '/stellar-source/assets/tool-previews/';
   const toolByName = new Map(allTools.map((tool) => [tool.name, tool]));
   const galleryItems = [
+    ['分段约束切换工具', 'preview-30.png', 1, 1],
+    ['蒙皮权重', 'preview-31.png', 1, 1],
     ['Animation Helper', 'preview-01.png', 1, 1],
     ['IKFK无缝切换', 'preview-02.png', 1, 1],
     ['studiolibrary', 'preview-03.png', 1, 1],
@@ -253,7 +255,6 @@
   const panelReturnFocus = new Map();
 
   const categoryLabel = (tool) => categoryInfo[tool.category]?.label || tool.category;
-  const iconUrl = (tool) => iconRoot + encodeURIComponent(tool.icon || toolIconAliases[tool.name] || tool.name) + '.png';
   const esc = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
   function toolCredit(tool) {
@@ -609,37 +610,12 @@
     });
   }
 
-  function syncToolBody(tool) {
-    const all = document.querySelector('[data-actual-category="all"]');
-    if (all) all.click();
-    const search = document.getElementById('searchInput');
-    search.value = tool.name;
-    search.dispatchEvent(new Event('input', { bubbles: true }));
-    const copy = () => {
-      const overlayBody = document.getElementById('toolOverlayBody');
-      const fragment = document.createDocumentFragment();
-      document.getElementById('detailPanel').childNodes.forEach((node) => fragment.appendChild(node.cloneNode(true)));
-      const detailIcon = fragment.querySelector('.actual-detail-head img');
-      if (detailIcon) {
-        detailIcon.removeAttribute('onerror');
-        detailIcon.alt = `${tool.name}工具原始图标`;
-        detailIcon.onerror = () => {
-          detailIcon.onerror = null;
-          detailIcon.src = fallbackToolIcon;
-        };
-        detailIcon.src = iconUrl(tool);
-      }
-      overlayBody.replaceChildren(fragment);
-    };
-    copy();
-    setTimeout(copy, 450);
-  }
-
   function openToolRecord(tool) {
     if (!tool) return;
     document.getElementById('toolOverlayMeta').textContent = `${categoryLabel(tool).toUpperCase()} / ${String(allTools.indexOf(tool) + 1).padStart(2, '0')}`;
     document.getElementById('toolOverlayTitle').textContent = tool.name;
-    syncToolBody(tool);
+    renderDetail(tool, document.getElementById('toolOverlayBody'));
+    document.getElementById('toolOverlay').scrollTop = 0;
     setPanel('toolOverlay', true);
   }
 
@@ -743,7 +719,9 @@
       if (active) activeDot = dot;
     });
     if (mobile && activeDot && document.getElementById('galleryOverlay').classList.contains('open')) {
-      activeDot.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      const dots = activeDot.parentElement;
+      const offset = activeDot.getBoundingClientRect().left - dots.getBoundingClientRect().left;
+      dots.scrollBy({ left: offset + (activeDot.offsetWidth - dots.clientWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   }
 

@@ -5,7 +5,7 @@
     version: '0.0.4.38',
     maya: '2020–2026',
     scannedAt: '2026-09-03',
-    officialToolCount: 52,
+    officialToolCount: 54,
     bundledEntryCount: 1,
     downloadUrl: 'https://github.com/Bingtools/bingtools.github.io/releases/download/v0.0.4.38/BingoToolsBox_M_V0.0.4.38.exe',
   };
@@ -30,6 +30,7 @@
   };
 
   const tools = [
+    { name: '分段约束切换工具', category: 'Animation', iconFile: 'constraint-switch.svg', desc: '按帧段切换物体跟随的目标，用自由段保留自身动画，确认后可烘焙为关键帧。', tags: ['父子约束', '点约束', '方向约束'], notes: ['各段的帧范围不能重叠。', '烘焙会把所选范围内的位置和旋转写入 A 的关键帧，并删除 A 节点下的全部约束，包括其他工具创建的约束。'] },
     { name: '暴力粘贴', category: 'Animation', desc: '保存姿态或指定范围动画，并按名称、命名空间与对象路径自动识别目标后粘贴。', tags: ['批量', '姿态动画', '自动识别'], file: '暴力粘贴.py', maya: '2020、2022–2026' },
     { name: '动画镜像', category: 'Animation', desc: '按左右命名规则镜像角色姿势与动画关键帧。', tags: ['镜像', '关键帧'], file: '动画镜像.py' },
     { name: '动画路径', category: 'Animation', desc: '实时显示并辅助编辑控制器的运动轨迹。', tags: ['Motion Trail', '轨迹'], file: '动画路径.py' },
@@ -56,6 +57,7 @@
     { name: 'studiolibrary', category: 'Animation', desc: '保存、浏览和复用角色姿势与动画片段。', tags: ['Pose Library', '动画库'], file: 'studiolibrary.py' },
     { name: 'Animo v6.2.0', icon: 'Animation Helper', category: 'Animation', desc: '随工具箱提供的独立动画工具栏入口，包含时间、切线、偏移、滑块与空间切换等模块。', tags: ['动画工具栏', '随附入口', '非主工具卡'], file: 'Animo_v6_launcher.py', sourceType: '随工具箱提供的独立入口（非主工具卡）', sourcePath: 'tool / shared / launchers / Animo_v6_launcher.py' },
 
+    { name: '蒙皮权重', category: 'Rigging', iconFile: 'skin-weights.svg', desc: '用灰度查看骨骼对模型的影响，给选中的点或面精确赋权，再用笔刷柔化关节过渡。', tags: ['权重绘制', '按点查找', '权重锁'], notes: ['赋权和绘制只修改「当前编辑」中的模型。', '「整模填充…」会作用于整个当前模型。只改选区时，请用「应用到所选」。'] },
     { name: '对称镜像', category: 'Rigging', desc: '按对称关系镜像物体、骨骼或控制器变换。', tags: ['对称', '变换'], file: '对称镜像.py' },
     { name: '对齐工具', category: 'Rigging', desc: '精确匹配对象的位置、旋转和缩放关系。', tags: ['Align', 'Transform'], file: '对齐工具.py' },
     { name: '控制搭建', category: 'Rigging', desc: '快速创建控制器及常用控制结构，统一绑定制作流程。', tags: ['控制器', '搭建'], file: '控制搭建.py' },
@@ -90,6 +92,8 @@
   ];
 
   const usageGuides = {
+    '分段约束切换工具': ['选中被驱动的物体，点「设为 A」，选择父子、点或方向约束。', '逐段添加目标并填写起止帧。需要使用 A 自身动画时，添加「自由段」。', '点「应用约束」，拖动时间轴检查切换。「撤销约束」可解除当前窗口为 A 创建的分段约束。'],
+    '蒙皮权重': ['选中已蒙皮的模型，打开「绑定 → 蒙皮权重」，在「当前编辑」中选定模型。', '勾选「显示骨骼权重」，点选骨骼。视口中越亮的顶点，受这根骨骼的影响越大。', '在「选择」模式选点或面，输入指定权重并点「应用到所选」。也可切到「绘制」模式，用「平滑」笔刷柔化过渡。'],
     '暴力粘贴': ['在 Maya 中复制需要复用的动画数据。', '选择一个或多个目标对象并打开工具。', '确认粘贴范围后执行，并检查关键帧结果。'],
     '动画镜像': ['选择需要镜像的角色控制器。', '设置左右命名规则、镜像轴和帧范围。', '先预览姿势，再执行镜像或批量镜像动画。'],
     '动画路径': ['选择带动画的控制器或物体。', '点击创建运动轨迹，观察空间运动路径。', '调整动画后刷新轨迹，完成时可清理显示。'],
@@ -162,7 +166,7 @@
   }
 
   function iconUrl(tool) {
-    return ICON_ROOT + encodeURIComponent(tool.icon || tool.name) + '.png';
+    return ICON_ROOT + encodeURIComponent(tool.iconFile || (tool.icon || tool.name) + '.png');
   }
 
   function categoryLabel(key) {
@@ -217,20 +221,24 @@
     return items;
   }
 
-  async function hydrateLocalGuide(tool) {
+  async function hydrateLocalGuide(tool, guide) {
     const url = localDocUrl(tool);
     if (!url) return;
     try {
       const response = await fetch(url);
       if (!response.ok) return;
       const markup = await response.text();
+      if (!guide.isConnected) return;
       const documentNode = new DOMParser().parseFromString(markup, 'text/html');
+      // 本站手册保留插图和章节结构，旧版工具箱导出的文档仍按标题提取列表。
+      const article = documentNode.querySelector('article[data-tool-guide]');
+      if (article && article.dataset.toolGuide === tool.name) {
+        guide.replaceChildren(document.importNode(article, true));
+        return;
+      }
       const features = readDocSections(documentNode, (heading) => /功能|参数说明|范围说明|路径规则|默认显示与输出|布光预设说明|批量主镜头识别/.test(heading));
       const steps = readDocSections(documentNode, (heading) => !/注意|建议/.test(heading) && /使用|窗口操作|拍屏|引用/.test(heading));
       const notes = readDocSections(documentNode, (heading) => /注意|建议/.test(heading));
-      if (selectedName !== tool.name) return;
-      const guide = detail.querySelector('.actual-guide-card');
-      if (!guide) return;
       const featureList = guide.querySelector('[data-guide-features]');
       const stepList = guide.querySelector('[data-guide-steps]');
       const noteList = guide.querySelector('[data-guide-notes]');
@@ -247,22 +255,22 @@
     }
   }
 
-  function renderDetail(tool) {
+  function renderDetail(tool, target = detail) {
     const category = categoryInfo[tool.category];
     const usage = usageGuides[tool.name] || [
       `在 Bingo ToolBox 的${category.label}分类中打开该工具。`,
       '根据界面提示选择目标对象并设置参数。',
       '执行前保存场景，完成后检查结果。',
     ];
-    const defaultNotes = [
+    const defaultNotes = tool.notes || [
       '执行前保存当前场景；批量处理或结构修改建议先复制一份文件。',
       '先用少量对象或较短帧范围测试，确认结果符合预期后再处理完整内容。',
     ];
-    detail.innerHTML = `
+    target.innerHTML = `
       <div class="actual-detail">
         <button class="actual-detail-close" type="button" aria-label="关闭工具详情">×</button>
         <div class="actual-detail-head">
-          <img src="${iconUrl(tool)}" alt="" onerror="this.src='https://bingtools.github.io/assets/bingo-icon.png'">
+          <img src="${iconUrl(tool)}" alt="${escapeHtml(tool.name)}工具图标" onerror="this.onerror=null;this.src='/assets/bingo-icon.png'">
           <div>
             <span class="actual-category actual-category-${category.tone}">${escapeHtml(category.label)}</span>
             <h3>${escapeHtml(tool.name)}</h3>
@@ -270,7 +278,7 @@
         </div>
         <div class="actual-detail-tags">${tool.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
         <div class="actual-guide-card">
-          <div class="actual-guide-status"><span></span><b data-guide-status>根据本地注册信息整理</b></div>
+          <div class="actual-guide-status"><span></span><b data-guide-status>${tool.file ? '根据本地注册信息整理' : '使用说明'}</b></div>
           <section class="actual-guide-section">
             <div class="actual-guide-label"><span>01</span>功能描述</div>
             <p>${escapeHtml(tool.desc)}</p>
@@ -285,7 +293,7 @@
             <ul data-guide-notes>${defaultNotes.map((note) => `<li>${escapeHtml(note)}</li>`).join('')}</ul>
           </section>
         </div>
-        <details class="actual-source-details">
+        ${tool.file ? `<details class="actual-source-details">
           <summary>本地来源与兼容信息</summary>
           <div class="actual-source-card">
             <div class="actual-source-status"><span></span>${escapeHtml(tool.sourceType || '本地工具箱已注册')}</div>
@@ -296,11 +304,11 @@
             <span><b>版本</b> v${sourceInfo.version}</span>
             <span><b>Maya</b> ${escapeHtml(tool.maya || sourceInfo.maya)}</span>
           </div>
-        </details>
+        </details>` : ''}
       </div>`;
-    hydrateLocalGuide(tool);
-    detail.querySelector('.actual-detail-close').addEventListener('click', () => {
-      detail.classList.remove('mobile-open');
+    hydrateLocalGuide(tool, target.querySelector('.actual-guide-card'));
+    target.querySelector('.actual-detail-close').addEventListener('click', () => {
+      target.classList.remove('mobile-open');
     });
   }
 
@@ -349,5 +357,5 @@
     console.error('Bingo 工具列表渲染失败:', error);
   }
 
-  window.BINGO_LOCAL_TOOL_PREVIEW = { tools, sourceInfo, categoryInfo };
+  window.BINGO_LOCAL_TOOL_PREVIEW = { tools, sourceInfo, categoryInfo, iconUrl, renderDetail };
 })();
