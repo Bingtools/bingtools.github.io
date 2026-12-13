@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="Bingo ToolBox 的 24 集 Maya 视频教程。按工具名查找动画、拍屏、角色绑定、蒙皮、特效与项目交付实操，在 B 站观看分集和章节。">
+  <title>工具箱视频教程 · Bingo ToolBox</title>
+  <link rel="icon" href="./tiger.webp">
+  <link rel="stylesheet" href="./tutorials.css">
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/" aria-label="Bingo ToolBox 首页">
+        <img src="./tiger.webp" alt="" width="52" height="52"><span>Bingo ToolBox</span>
+      </a>
+      <nav aria-label="主要导航">
+        <a href="/">首页</a>
+        <a href="/#directory">目录</a>
+        <a href="/#tools">工具</a>
+        <a href="/tutorials/" aria-current="page">教程</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="player-area" aria-labelledby="page-heading">
+      <div class="intro">
+        <div>
+          <h1 id="page-heading">工具箱视频教程</h1>
+          <p>跟着小老虎，在 Maya 里完成一个镜头。</p>
+        </div>
+        <div class="intro-actions">
+          <a class="sum" href="#index" aria-label="查看课程索引，4 个单元共 24 集">24 集 · 4 个单元 ↓</a>
+          <a id="series" class="series" href="https://www.bilibili.com/video/BV1gjCCzYExN/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 2l4 4m8-4-4 4"/><rect x="2" y="6" width="20" height="15" rx="4"/><path d="M8 12v3m8-3v3"/>
+            </svg>
+            B 站教程全集 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <noscript>请启用 JavaScript 浏览分集，或通过上方的「B 站教程全集」直接观看。</noscript>
+      <div class="stage">
+        <article class="show">
+          <div class="screen" id="screen">
+            <button id="start" type="button" aria-label="播放第 1 集">
+              <img id="poster" alt="" src="./covers/BingoToolBox_01.webp" width="1280" height="720" fetchpriority="high">
+              <span class="playbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 21 12 5 21Z" fill="currentColor"/></svg>播放本集</span>
+            </button>
+          </div>
+          <div class="caption">
+            <span id="episode-no" class="epnum">01</span>
+            <div class="captext" aria-live="polite">
+              <span class="category" id="episode-group"></span>
+              <h2 id="episode-title"></h2>
+            </div>
+            <div class="paging">
+              <button class="square" id="prev" aria-label="上一集" title="上一集">‹</button>
+              <button class="square" id="next" aria-label="下一集" title="下一集">›</button>
+            </div>
+          </div>
+          <div class="resources">
+            <a id="watch" href="https://www.bilibili.com/video/BV1gjCCzYExN/?p=1" target="_blank" rel="noopener noreferrer">在 B 站观看本集 ↗</a>
+            <div class="links">
+              <a id="cover" download>下载封面</a>
+              <a id="srt" download>下载字幕（SRT）</a>
+            </div>
+          </div>
+        </article>
+        <aside class="queue" aria-label="分集选择">
+          <div class="qhead"><h2>播放列表</h2><span id="position"></span></div>
+          <div id="queue" class="qlist"></div>
+        </aside>
+      </div>
+    </section>
+    <section class="chapters" aria-labelledby="chaphead">
+      <div class="chapter-head"><h2 id="chaphead">本集章节</h2><span>点击时间点，在 B 站观看对应片段 ↗</span></div>
+      <p id="offline-note" class="note24" hidden>本集为 P4 离线演练，全部提交步骤均为模拟。</p>
+      <div class="chapter-list" id="chapters"></div>
+    </section>
+    <section class="index" id="index" aria-labelledby="indexhead">
+      <div class="index-head">
+        <h2 id="indexhead">课程索引</h2>
+        <label class="find">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.6 15.6 5.1 5.1"/>
+          </svg>
+          <input type="search" id="search" placeholder="搜索集名或工具名" aria-label="搜索集名或工具名">
+        </label>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+      <p id="empty" class="empty" hidden>没有匹配的课程。可更换关键词或选择全部单元。</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Bingo ToolBox M38 · Maya 2024</span>
+      <a href="https://www.bilibili.com/video/BV1gjCCzYExN/" target="_blank" rel="noopener noreferrer">B 站教程地址　https://www.bilibili.com/video/BV1gjCCzYExN/</a>
+    </div>
+  </footer>
+  <script type="application/json" id="course-data">
+{
+  "groups": ["工具箱入门","动画制作与拍屏","角色绑定与蒙皮","模型、特效与交付"],
+  "episodes": [
+    {"n":1,"title":"一分钟认识 Bingo ToolBox","group":0,"tools":["工具箱总览","分段约束切换工具","动画路径","刀光拖尾","多视角拍屏"],"chapters":[[0,"接笔镜头"],[6,"打开工具箱"],[14,"分段约束"],[24,"检查动画路径"],[34,"生成笔尖拖尾"],[44,"多视角拍屏"],[59,"回看成片"]],"terms":"","duration":64,"cid":44408504855},
+    {"n":2,"title":"从安装到打开第一个工具","group":0,"tools":["Maya 安装","对齐工具","语言切换","恢复工具箱入口"],"chapters":[[0,"从安装到打开第一个工具"],[8,"下载 M38 与安装准备"],[30,"安装目录与 Maya 版本"],[66,"虎头图标与工具箱"],[82,"练习：只对齐 Y 轴"],[108,"切换 Maya 语言"],[124,"恢复工具箱入口"],[146,"下集预告"]],"terms":"","duration":152,"cid":44408768675},
+    {"n":3,"title":"把常用工具放到手边","group":0,"tools":["工具搜索","收藏","置顶","快捷栏"],"chapters":[[0,"把常用工具放到手边"],[8.25,"找到对齐工具"],[16.77,"搜索与查看使用说明"],[30.04,"点击星标收藏"],[40.64,"右键置顶与取消置顶"],[54.19,"显示时间轴快捷栏"],[66.1,"拖入快捷栏并直接启动"],[90.09,"移除快捷入口与恢复卡片"],[100.82,"星标和图钉的区别"]],"terms":"","duration":111,"cid":44408768920},
+    {"n":4,"title":"从项目文件夹搭好一个镜头","group":1,"tools":["文件预览","路径指认","引用功能"],"chapters":[[0,"文件预览 · 先挑对那支笔"],[58.946,"文件预览 · 转到握笔角度"],[82.563,"路径指认 · 扫描本次项目"],[152.908,"引用功能 · 先保存空镜头"],[211.709,"引用功能 · 验证单独卸载"]],"terms":"","duration":263,"cid":44408769339},
+    {"n":5,"title":"跟着参考视频给动作卡节奏","group":1,"tools":["视频参考","改帧颜色","Animo","动画助手"],"chapters":[[0,"视频参考 · 手指何时合拢"],[59.61,"视频参考 · 分辨三个节拍"],[81.565,"改帧颜色 · 给起势做记号"],[127.962,"Animo · 借用手腕的节奏"],[189.112,"Animo · 比较线性切线"],[212.935,"动画助手 · 打开动画助手"]],"terms":"Animation Helper","duration":254,"cid":44408769654},
+    {"n":6,"title":"把一个好姿势存下来，下个镜头接着用","group":1,"tools":["重置姿势","动画镜像","暴力粘贴","Studio Library"],"chapters":[[0,"重置姿势 · 给握笔留个底稿"],[60.393,"动画镜像 · 先认左右标记"],[120.4,"暴力粘贴 · 暂存一段动作"],[181.783,"Studio Library · 建立角色姿势库"]],"terms":"Studio Library 姿势库 动作库","duration":259,"cid":44408770176},
+    {"n":7,"title":"把密密麻麻的烘焙关键帧修干净","group":1,"tools":["快速烘焙","裁剪动画","动作精简","平滑曲线","平滑所选关键帧"],"chapters":[[0,"快速烘焙 · 救回接笔的曲线"],[62.647,"裁剪动画 · 裁出要交付的范围"],[99.868,"动作精简 · 记下原始键数"],[171.393,"平滑曲线 · 定位收手的抖动"],[208.371,"平滑所选关键帧 · 只动几枚内部键"]],"terms":"","duration":263,"cid":44408832103},
+    {"n":8,"title":"让道具从左手交到右手","group":1,"tools":["分段约束切换工具","空间属性切换","临时控制器","跟随烘焙"],"chapters":[[0,"分段约束切换工具 · 一支笔三种状态"],[61.574,"分段约束切换工具 · 把抛物线还给铅笔"],[121.202,"分段约束切换工具 · 把分段结果烘焙"],[146.83,"空间属性切换 · 让手腕换个空间"],[184.057,"临时控制器 · 给手腕加临时手柄"],[235.507,"跟随烘焙 · 单独演示跟随烘焙"]],"terms":"","duration":277,"cid":44408832341},
+    {"n":9,"title":"让原本走直线的角色沿弯路走","group":1,"tools":["动画路径","轻量运动轨迹","路径重定向"],"chapters":[[0,"动画路径 · 把直路变成弯路"],[73.868,"轻量运动轨迹 · 用红点跟着当前帧"],[121.32,"路径重定向 · 读入真正的总控"],[182.233,"路径重定向 · 把路线写回动作"]],"terms":"","duration":261,"cid":44408832857},
+    {"n":10,"title":"把一段 FBX 动作转给 ADV 角色","group":1,"tools":["重定向工具"],"chapters":[[0,"重定向工具 · 把真人动作交给老虎"],[62.684,"重定向工具 · 找到源根骨骼"],[126.035,"重定向工具 · 生成可检查的动画"],[189.408,"重定向工具 · 对照手腕与手指"],[254.026,"重定向工具 · 指定独立输出目录"]],"terms":"FBX Mixamo 动捕重定向","duration":285,"cid":44408833225},
+    {"n":11,"title":"输出一条可交给导演看的多视角拍屏","group":1,"tools":["多视角拍屏"],"chapters":[[0,"多视角拍屏 · 让导演看清接触点"],[64.31,"多视角拍屏 · 检查时间轴声音"],[128.036,"多视角拍屏 · 合在同一条视频"],[194.289,"多视角拍屏 · 批量前保存改动"]],"terms":"Playblast","duration":277,"cid":44408833548},
+    {"n":12,"title":"给角色做一套好选、好认的控制器","group":2,"tools":["选择工具","控制搭建","曲线显示调整","选择集"],"chapters":[[0,"选择工具 · 让爪尖一眼可选"],[52.471,"控制搭建 · 确定控制圈的轴"],[107.523,"曲线显示调整 · 只读取控制曲线"],[150.284,"选择集 · 铺开小老虎的画布"],[203.656,"选择集 · 锁定后逐项验收"]],"terms":"","duration":240,"cid":44408833957},
+    {"n":13,"title":"把一侧控制器对齐、约束并镜像到另一侧","group":2,"tools":["对齐工具","批量对齐","约束工具","批量约束","对称镜像"],"chapters":[[0,"对齐工具 · 先让腕圈找准位置"],[54.894,"批量对齐 · 整排手指各配各的"],[99.623,"约束工具 · 从摆位变成跟随"],[144.469,"批量约束 · 把驱动对象排成列"],[204.537,"对称镜像 · 让左爪成为镜像源"]],"terms":"","duration":255,"cid":44408834415},
+    {"n":14,"title":"用 AdvancedSkeleton 搭出第一个角色绑定","group":2,"tools":["ADV"],"chapters":[[0,"ADV · 先看两处转折"],[56.33,"ADV · 先匹配整体大小"],[113.529,"ADV · 分清膝盖和跗部"],[171.354,"ADV · 先测试抬起前爪"],[231.082,"ADV · 修正定位再对照"]],"terms":"ADV AdvancedSkeleton","duration":259,"cid":44408834658},
+    {"n":15,"title":"创建 IK/FK 手臂，切换时保持手腕位置","group":2,"tools":["IK控制器创建","IK/FK 无缝切换"],"chapters":[[0,"IK控制器创建 · 记住爪尖的位置"],[58.471,"IK控制器创建 · 用正向控制抬肩"],[114.817,"IK控制器创建 · 比较同一帧的姿势"],[137.422,"IK/FK 无缝切换 · 换一条已有动画"],[193.457,"IK/FK 无缝切换 · 先看腕再看肘"]],"terms":"","duration":255,"cid":44408835109},
+    {"n":16,"title":"鱼、蛇、绳子怎么绑","group":2,"tools":["鱼、蛇、绳子绑定"],"chapters":[[0,"鱼、蛇、绳子绑定 · 从鱼尾看到绳尾"],[57.08,"鱼、蛇、绳子绑定 · 预备一条游动曲线"],[111.538,"鱼、蛇、绳子绑定 · 补充一段局部变化"],[170.178,"鱼、蛇、绳子绑定 · 让绳索量出长度"],[229.762,"鱼、蛇、绳子绑定 · 只修绳结附近"]],"terms":"","duration":258,"cid":44408835357},
+    {"n":17,"title":"把身体权重复制给衣服，再修好袖口","group":2,"tools":["蒙皮复制","蒙皮权重"],"chapters":[[0,"蒙皮复制 · 屈一次肘找问题"],[55.718,"蒙皮复制 · 复制给未蒙皮衣服"],[88.996,"蒙皮权重 · 指定当前编辑衣袖"],[146.17,"蒙皮权重 · 给腕部明确的分量"],[202.696,"蒙皮权重 · 处理锁定的影响"]],"terms":"","duration":253,"cid":44408835657},
+    {"n":18,"title":"用 ngSkinTools2 分层修权重","group":2,"tools":["ngSkinTools2 中文版"],"chapters":[[0,"ngSkinTools2 中文版 · 只替换一层修正"],[59.53,"ngSkinTools2 中文版 · 确定要补权重的点"],[118.623,"ngSkinTools2 中文版 · 留住肘尖轮廓"],[178.52,"ngSkinTools2 中文版 · 留心两侧衣袖差异"],[240.73,"ngSkinTools2 中文版 · 把编辑资料配齐"]],"terms":"ngSkinTools2","duration":270,"cid":44408897606},
+    {"n":19,"title":"接手模型后，找回消失的面、物体和贴图","group":3,"tools":["模面显隐","强制显示","丢失贴图查找器","三角面转四边面"],"chapters":[[0,"模面显隐 · 谁把袖口藏起来了"],[60.874,"强制显示 · 从大纲选中笔杆"],[98.668,"丢失贴图查找器 · 先找贴图原目录"],[163.333,"丢失贴图查找器 · 处理剩余条目"],[188.798,"三角面转四边面 · 挑一小块面练习"],[253.69,"三角面转四边面 · 比较交付前后"]],"terms":"","duration":280,"cid":44408898062},
+    {"n":20,"title":"给挥笔动作加刀光拖尾和速度线","group":3,"tools":["刀光拖尾","速度线"],"chapters":[[0,"刀光拖尾 · 让笔尖画出一道光"],[61.338,"刀光拖尾 · 看端点是否跟笔"],[124.783,"刀光拖尾 · 控制光带的纹理"],[151.558,"速度线 · 另做一版速度线"],[215.813,"速度线 · 排除笔面闪动"]],"terms":"","duration":280,"cid":44408898548},
+    {"n":21,"title":"让尾巴和飘带自然慢半拍","group":3,"tools":["物理解算"],"chapters":[[0,"物理解算 · 身体停了尾巴才到"],[61.391,"物理解算 · 遇到分支改手选"],[122.221,"物理解算 · 对准身体急停"],[183.795,"物理解算 · 决定是否写入平移"],[249.106,"物理解算 · 并排看两种材质"]],"terms":"","duration":278,"cid":44408899397},
+    {"n":22,"title":"做一条雨中角色展示镜头","group":3,"tools":["下雨特效","自动布光"],"chapters":[[0,"下雨特效 · 让雨里也看清脸"],[62.34,"下雨特效 · 调雨量和速度"],[124.698,"下雨特效 · 更新并保留缓存"],[151.726,"自动布光 · 回到最终相机"],[216.298,"自动布光 · 在雨中勾轮廓"]],"terms":"","duration":283,"cid":44408899735},
+    {"n":23,"title":"批量处理 Maya 文件并导出 FBX","group":3,"tools":["批量处理","批量导 FBX","场景杀毒"],"chapters":[[0,"批量处理 · 把两条动作一起交付"],[59.57,"批量处理 · 导入已检查的代码"],[97.708,"批量导 FBX · 先用单个场景试导"],[161.032,"批量导 FBX · 再切换批量文件"],[200.8,"场景杀毒 · 扫描待交付镜头"]],"terms":"Maya 批量处理","duration":280,"cid":44408901050},
+    {"n":24,"title":"用 P4 连接器交付一个镜头","group":3,"tools":["P4 连接器"],"chapters":[[0,"P4 连接器 · 交出去的是哪一版"],[63.596,"P4 连接器 · 确认命令行程序"],[127.079,"P4 连接器 · 修正错误关联"],[188.689,"P4 连接器 · 读清发布对象"],[248.962,"P4 连接器 · 怎样验证交付"]],"terms":"P4 Perforce 版本控制","duration":280,"cid":44408901370}
+  ]
+}
+  </script>
+  <script src="./tutorials.js"></script>
+</body>
+</html>

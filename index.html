@@ -6,7 +6,7 @@
   <title>Bingo ToolBox · 创作手记</title>
   <meta name="description" content="Bingo ToolBox 创作手记：浏览 Maya 动画、绑定、模型与特效工具，查看中文说明与安装指南。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='3' fill='%23f6f4ee' stroke='%23252522' stroke-width='2'/%3E%3Ctext x='9' y='30' font-family='Georgia' font-size='29' fill='%23252522'%3EB%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/stellar-source/sketch.css?v=135-p4">
+  <link rel="stylesheet" href="/stellar-source/sketch.css?v=136-tutorials">
   <link rel="stylesheet" href="/stellar-source/sketch-pencil.css?v=132">
 </head>
 <body>
@@ -23,6 +23,7 @@
         <button type="button" data-view="home"><b>首页</b><small>首页</small></button>
         <button type="button" data-view="directory"><b>目录</b><small>目录</small></button>
         <button type="button" data-view="tools"><b>工具</b><small>工具</small></button>
+        <a href="/tutorials/"><b>教程</b></a>
         <button type="button" data-view="nova" hidden><b>订阅</b><small>订阅</small></button>
       </nav>
       <button class="orbit-nav-icon toolbox-trigger" type="button" id="toolboxOpen" aria-label="打开工具箱下载" aria-controls="downloadOverlay" aria-expanded="false"><span>下载</span></button>
@@ -97,7 +98,7 @@
         <h1><em>INDEX</em><span>功能目录</span></h1>
         <p>汇总 Bingo ToolBox 当前的主要页面与功能入口。点击任意目录卡片，即可直接进入对应内容。</p>
         <div class="directory-summary" aria-label="目录概览">
-          <span><b>04</b><small>功能入口</small></span>
+          <span><b>05</b><small>功能入口</small></span>
           <span><b>55</b><small>工具档案</small></span>
           <span><b>06</b><small>更新记录</small></span>
         </div>
@@ -116,12 +117,16 @@
           <span class="directory-card-index">03 / QUICK START</span><i aria-hidden="true">01</i>
           <strong>快速上手</strong><p>从安装、重启 Maya 到打开 ToolBox，查看四步使用流程。</p><span>查看使用指南 <b>↗</b></span>
         </button>
+        <a class="directory-card" href="/tutorials/" aria-label="查看工具箱视频教程">
+          <span class="directory-card-index">04 / VIDEO TUTORIALS</span><i aria-hidden="true">▷</i>
+          <strong>工具箱视频教程</strong><p>按工具名查找 24 集 Maya 实操教程，选择章节或前往 B 站观看。</p><span>查看教程 <b>↗</b></span>
+        </a>
         <button class="directory-card" type="button" data-open-panel="downloadOverlay" data-accent="blue" aria-label="打开下载与安装页面">
-          <span class="directory-card-index">04 / DOWNLOAD</span><i aria-hidden="true">↓</i>
+          <span class="directory-card-index">05 / DOWNLOAD</span><i aria-hidden="true">↓</i>
           <strong>下载与安装</strong><p>查看当前版本、Maya 兼容范围和 Windows EXE 安装信息。</p><span>打开下载页面 <b>↗</b></span>
         </button>
         <button class="directory-card" type="button" data-view="nova" data-accent="cyan" aria-label="查看订阅方案" hidden>
-          <span class="directory-card-index">05 / PLANS</span><i aria-hidden="true">¥</i>
+          <span class="directory-card-index">06 / PLANS</span><i aria-hidden="true">¥</i>
           <strong>订阅</strong><p>查看月卡、季卡、年卡与永久授权，了解全方案限时半价优惠。</p><span>查看订阅方案 <b>↗</b></span>
         </button>
       </section>
