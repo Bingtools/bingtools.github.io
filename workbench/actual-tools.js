@@ -2,12 +2,12 @@
   const ICON_ROOT = '/stellar-source/assets/tool-icons/';
   const sourceInfo = {
     path: 'D:\\Maya\\_Tool\\Bingo\\_Tools\\tools',
-    version: '0.0.4.38',
+    version: '0.0.4.41',
     maya: '2020–2026',
     scannedAt: '2026-09-03',
     officialToolCount: 54,
     bundledEntryCount: 1,
-    downloadUrl: 'https://github.com/Bingtools/bingtools.github.io/releases/download/v0.0.4.38/BingoToolsBox_M_V0.0.4.38.exe',
+    downloadUrl: 'https://github.com/Bingtools/bingtools.github.io/releases/download/v0.0.4.41/BingoToolsBox_M_V0.0.4.41.exe',
   };
   const DOC_ROOT = '/stellar-source/assets/tool-docs/';
   const docFolderByTool = {
